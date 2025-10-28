@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>점수 계산기</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #764ba2;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .input-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .input-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        input[type="number"] {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        input[type="number"]:invalid {
+            border-color: #ff6b6b;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .calc-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .calc-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-radius: 15px;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .result-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .result-label {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .result-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 점수 계산기</h1>
+        
+        <div class="section">
+            <h2 class="section-title">정규 과목</h2>
+            <div class="input-group">
+                <div class="input-item">
+                    <label for="korean">국어</label>
+                    <input type="number" id="korean" min="0" max="100" placeholder="0-100">
+                </div>
+                <div class="input-item">
+                    <label for="english">영어</label>
+                    <input type="number" id="english" min="0" max="100" placeholder="0-100">
+                </div>
+                <div class="input-item">
+                    <label for="math">수학</label>
+                    <input type="number" id="math" min="0" max="100" placeholder="0-100">
+                </div>
+                <div class="input-item">
+                    <label for="social">사회</label>
+                    <input type="number" id="social" min="0" max="100" placeholder="0-100">
+                </div>
+                <div class="input-item">
+                    <label for="science">과학</label>
+                    <input type="number" id="science" min="0" max="100" placeholder="0-100">
+                </div>
+                <div class="input-item">
+                    <label for="history">한국사</label>
+                    <input type="number" id="history" min="0" max="100" placeholder="0-100">
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">모의고사</h2>
+            <div class="input-group">
+                <div class="input-item">
+                    <label for="mock_korean">모의고사 국어</label>
+                    <input type="number" id="mock_korean" min="0" max="100" placeholder="0-100">
+                </div>
+                <div class="input-item">
+                    <label for="mock_english">모의고사 영어</label>
+                    <input type="number" id="mock_english" min="0" max="100" placeholder="0-100">
+                </div>
+                <div class="input-item">
+                    <label for="mock_math">모의고사 수학</label>
+                    <input type="number" id="mock_math" min="0" max="100" placeholder="0-100">
+                </div>
+                <div class="input-item">
+                    <label for="mock_social">모의고사 사회</label>
+                    <input type="number" id="mock_social" min="0" max="100" placeholder="0-100">
+                </div>
+                <div class="input-item">
+                    <label for="mock_science">모의고사 과학</label>
+                    <input type="number" id="mock_science" min="0" max="100" placeholder="0-100">
+                </div>
+                <div class="input-item">
+                    <label for="mock_history">모의고사 한국사</label>
+                    <input type="number" id="mock_history" min="0" max="100" placeholder="0-100">
+                </div>
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <button class="calc-btn" onclick="calculate()">계산하기</button>
+            <button class="reset-btn" onclick="reset()">초기화</button>
+        </div>
+        
+        <div class="result" id="result">
+            <h3 class="result-title">계산 결과</h3>
+            <div class="result-item">
+                <span class="result-label">정규 과목 총점 (mo)</span>
+                <span class="result-value" id="mo_result">0.00</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">모의고사 총점 (mo2)</span>
+                <span class="result-value" id="mo2_result">0.00</span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function calculate() {
+            // 정규 과목 점수 가져오기
+            const korean = parseFloat(document.getElementById('korean').value) || 0;
+            const english = parseFloat(document.getElementById('english').value) || 0;
+            const math = parseFloat(document.getElementById('math').value) || 0;
+            const social = parseFloat(document.getElementById('social').value) || 0;
+            const science = parseFloat(document.getElementById('science').value) || 0;
+            const history = parseFloat(document.getElementById('history').value) || 0;
+            
+            // 모의고사 점수 가져오기
+            const mockKorean = parseFloat(document.getElementById('mock_korean').value) || 0;
+            const mockEnglish = parseFloat(document.getElementById('mock_english').value) || 0;
+            const mockMath = parseFloat(document.getElementById('mock_math').value) || 0;
+            const mockSocial = parseFloat(document.getElementById('mock_social').value) || 0;
+            const mockScience = parseFloat(document.getElementById('mock_science').value) || 0;
+            const mockHistory = parseFloat(document.getElementById('mock_history').value) || 0;
+            
+            // 입력 검증
+            const allInputs = [korean, english, math, social, science, history, 
+                             mockKorean, mockEnglish, mockMath, mockSocial, mockScience, mockHistory];
+            
+            for (let score of allInputs) {
+                if (score < 0 || score > 100) {
+                    alert('점수는 0에서 100 사이여야 합니다!');
+                    return;
+                }
+            }
+            
+            // mo 계산 (정규 과목)
+            let mo = 0;
+            mo += korean * 0.25;
+            mo += english * 0.25;
+            mo += math * 0.25;
+            mo += social * 0.1;
+            mo += science * 0.1;
+            mo += history * 0.05;
+            
+            // mo2 계산 (모의고사)
+            let mo2 = 0;
+            mo2 += mockKorean * 0.25;
+            mo2 += mockEnglish * 0.25;
+            mo2 += mockMath * 0.25;
+            mo2 += mockSocial * 0.1;
+            mo2 += mockScience * 0.1;
+            mo2 += mockHistory * 0.05;
+            
+            // 결과 표시 (소수점 둘째자리까지)
+            document.getElementById('mo_result').textContent = mo.toFixed(2);
+            document.getElementById('mo2_result').textContent = mo2.toFixed(2);
+            document.getElementById('result').classList.add('show');
+        }
+        
+        function reset() {
+            // 모든 입력 필드 초기화
+            const inputs = document.querySelectorAll('input[type="number"]');
+            inputs.forEach(input => {
+                input.value = '';
+            });
+            
+            // 결과 숨기기
+            document.getElementById('result').classList.remove('show');
+        }
+        
+        // Enter 키로 계산하기
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculate();
+            }
+        });
+    </script>
+</body>
+</html>
